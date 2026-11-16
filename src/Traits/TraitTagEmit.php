@@ -121,13 +121,15 @@ trait TraitTagEmit
             $identificador . "ipo de Regime de Apuração do IBS e da CBS (tpRegimeIBSCBS)"
         );
         //NT 2005.002 v1.50
-        $this->dom->addChild(
-            $this->emit,
-            "ISUFEmit",
-            $std->ISUFEmit,
-            false,
-            $identificador . "Inscrição do emitente da Suframa"
-        );
+        if (!empty($std->ISUFEmit)) {
+            $this->dom->addChild(
+                $this->emit,
+                "ISUFEmit",
+                $std->ISUFEmit,
+                false,
+                $identificador . "Inscrição do emitente da Suframa"
+            );
+        }
         $this->buildEmit();
         return $this->emit;
     }
