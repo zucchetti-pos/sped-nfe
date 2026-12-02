@@ -1316,19 +1316,21 @@ trait TraitTagDetIBSCBS
         $this->stdIBSCBSTot->gTribSN->vCBSSN += ($std->vCBSSN ?? 0);
         $identificador = "UB124 gTribSN Item: $std->item -";
         $tribSN = $this->dom->createElement("gTribSN");
-        if (isset($std->pIBSSN)) {
+        $pIBSSN = $std->pIBSSN ?? null;
+        $vIBSSN = $std->vIBSSN ?? null;
+        if ($pIBSSN !== null) {
             $gIBSSN = $this->dom->createElement("gIBSSN");
             $this->dom->addChild(
                 $gIBSSN,
                 "pIBSSN",
-                $this->conditionalNumberFormatting($std->pIBSSN, 4),
+                $this->conditionalNumberFormatting($pIBSSN, 4),
                 true,
                 "$identificador Percentual do IBS do SN (pIBSSN)"
             );
             $this->dom->addChild(
                 $gIBSSN,
                 "vIBSSN",
-                $this->conditionalNumberFormatting($std->vIBSSN),
+                $this->conditionalNumberFormatting($vIBSSN),
                 true,
                 "$identificador Valor do IBS do SN (vIBSSN)"
             );
