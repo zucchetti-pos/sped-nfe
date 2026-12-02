@@ -812,7 +812,7 @@ trait TraitTagTotal
             );
             $ibstot->appendChild($gEst);
         }
-        if (!empty($gTribSN_vIBSSN) && !empty($gTribSN_vCBSSN)) {
+        if (!empty($this->aGTribSN)) {
             $gTribSN = $this->dom->createElement('gTribSN');
             $this->dom->addChild(
                 $gTribSN,
