@@ -672,10 +672,10 @@ trait TraitTagDetIBSCBS
         $this->aVItem[$std->item]['vTotCBSMonoItem'] = ($std->vTotCBSMonoItem ?? $vTotCBSMonoItem);
         $identificador = "UB84 gIBSCBSMono Item: $std->item -";
         $gIBSCBSMono = $this->dom->createElement("gIBSCBSMono");
-        $hasIbsAdRem = !empty($std->gIBSMonoAdRem_qBCMono)
-            || !empty($std->gIBSMonoAdRem_qBCMonoReten)
-            || !empty($std->gIBSMonoAdRem_vIBSMonoRet)
-            || !empty($std->gIBSMonoAdRem_qBCBioComb);
+        $hasIbsAdRem = isset($std->gIBSMonoAdRem_qBCMono)
+            || isset($std->gIBSMonoAdRem_qBCMonoReten)
+            || isset($std->gIBSMonoAdRem_vIBSMonoRet)
+            || isset($std->gIBSMonoAdRem_qBCBioComb);
         if ($hasIbsAdRem) {
             $gIBSMonoAdRem = $this->dom->createElement("gIBSMonoAdRem");
             if (isset($std->gIBSMonoAdRem_qBCMono)) {
@@ -760,10 +760,10 @@ trait TraitTagDetIBSCBS
             }
             $gIBSCBSMono->appendChild($gIBSMonoAdRem);
         }
-        $hasIbsAdValorem = !empty($std->gIBSMonoAdValorem_vBCMono)
-            || !empty($std->gIBSMonoAdValorem_vBCMonoReten)
-            || !empty($std->gIBSMonoAdValorem_vIBSMonoRet)
-            || !empty($std->gIBSMonoAdValorem_qBCBioComb);
+        $hasIbsAdValorem = isset($std->gIBSMonoAdValorem_vBCMono)
+            || isset($std->gIBSMonoAdValorem_vBCMonoReten)
+            || isset($std->gIBSMonoAdValorem_vIBSMonoRet)
+            || isset($std->gIBSMonoAdValorem_qBCBioComb);
         if ($hasIbsAdValorem) {
             $gIBSMonoAdValorem = $this->dom->createElement("gIBSMonoAdValorem");
             if (isset($std->gIBSMonoAdValorem_vBCMono)) {
@@ -869,10 +869,10 @@ trait TraitTagDetIBSCBS
             }
             $gIBSCBSMono->appendChild($gIBSMonoAdValorem);
         }
-        $hasCbsAdRem = !empty($std->gCBSMonoAdRem_qBCMono)
-            || !empty($std->gCBSMonoAdRem_qBCMonoReten)
-            || !empty($std->gCBSMonoAdRem_vCBSMonoRet)
-            || !empty($std->gCBSMonoAdRem_qBCBioComb);
+        $hasCbsAdRem = isset($std->gCBSMonoAdRem_qBCMono)
+            || isset($std->gCBSMonoAdRem_qBCMonoReten)
+            || isset($std->gCBSMonoAdRem_vCBSMonoRet)
+            || isset($std->gCBSMonoAdRem_qBCBioComb);
         if ($hasCbsAdRem) {
             $gCBSMonoAdRem = $this->dom->createElement("gCBSMonoAdRem");
             if (isset($std->gCBSMonoAdRem_qBCMono)) {
@@ -957,10 +957,10 @@ trait TraitTagDetIBSCBS
             }
             $gIBSCBSMono->appendChild($gCBSMonoAdRem);
         }
-        $hasCbsAdValorem = !empty($std->gCBSMonoAdValorem_vBCMono)
-            || !empty($std->gCBSMonoAdValorem_vBCMonoReten)
-            || !empty($std->gCBSMonoAdValorem_vCBSMonoRet)
-            || !empty($std->gCBSMonoAdValorem_qBCBioComb);
+        $hasCbsAdValorem = isset($std->gCBSMonoAdValorem_vBCMono)
+            || isset($std->gCBSMonoAdValorem_vBCMonoReten)
+            || isset($std->gCBSMonoAdValorem_vCBSMonoRet)
+            || isset($std->gCBSMonoAdValorem_qBCBioComb);
         if ($hasCbsAdValorem) {
             $gCBSMonoAdValorem = $this->dom->createElement("gCBSMonoAdValorem");
             if (isset($std->gCBSMonoAdValorem_vBCMono)) {
