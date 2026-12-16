@@ -143,7 +143,7 @@ trait TraitTagDetIBSCBS
             !empty($std->indDoacao) ? 1 : null, //somente aceita numero 1
             false,
             "$identificador Indica a natureza da operação de doação, orientando a apuração e a geração"
-            . "de débitos ou estornos conforme o cenário (indDoacao)"
+                . "de débitos ou estornos conforme o cenário (indDoacao)"
         );
         if (!empty($std->cClassTrib)) {
             $this->flagIBSCBS = true;
@@ -242,7 +242,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gIBSUF_pAliqEfet ?? 0, 4),
                     true,
                     "$identificador Alíquota Efetiva do IBS de competência das UF "
-                    . "que será aplicada a Base de Cálculo (pAliqEfet)"
+                        . "que será aplicada a Base de Cálculo (pAliqEfet)"
                 );
                 $gIBSUF->appendChild($gRed);
             }
@@ -319,7 +319,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gIBSMun_pAliqEfet ?? 0, 4),
                     true,
                     "$identificador Alíquota Efetiva do IBS de competência das UF que será aplicada "
-                    . "a Base de Cálculo (pAliqEfet)"
+                        . "a Base de Cálculo (pAliqEfet)"
                 );
                 $gIBSMun->appendChild($gRed);
             }
@@ -411,7 +411,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gCBS_pAliqEfet ?? 0, 4),
                     true,
                     "$identificador Alíquota Efetiva do IBS de competência das UF que será aplicada "
-                    . "a Base de Cálculo (pAliqEfet)"
+                        . "a Base de Cálculo (pAliqEfet)"
                 );
                 $gCBS->appendChild($gRed);
             }
@@ -466,7 +466,7 @@ trait TraitTagDetIBSCBS
             $std->cClassTribReg,
             true,
             "$identificador Informar qual seria o cClassTrib caso não cumprida a condição "
-            . "resolutória/suspensiva (cClassTribReg)"
+                . "resolutória/suspensiva (cClassTribReg)"
         );
         $this->dom->addChild(
             $gTribRegular,
@@ -678,7 +678,7 @@ trait TraitTagDetIBSCBS
             || !empty($std->gIBSMonoAdRem_qBCBioComb);
         if ($hasIbsAdRem) {
             $gIBSMonoAdRem = $this->dom->createElement("gIBSMonoAdRem");
-            if (!empty($std->gIBSMonoAdRem_qBCMono)) {
+            if (isset($std->gIBSMonoAdRem_qBCMono)) {
                 $padrao = $this->dom->createElement("gMonoPadrao");
                 $this->dom->addChild(
                     $padrao,
@@ -703,7 +703,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gIBSMonoAdRem->appendChild($padrao);
             }
-            if (!empty($std->gIBSMonoAdRem_qBCMonoReten)) {
+            if (isset($std->gIBSMonoAdRem_qBCMonoReten) && $std->gIBSMonoAdRem_qBCMonoReten !== null) {
                 $reten = $this->dom->createElement("gMonoReten");
                 $this->dom->addChild(
                     $reten,
@@ -728,7 +728,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gIBSMonoAdRem->appendChild($reten);
             }
-            if (!empty($std->gIBSMonoAdRem_vIBSMonoRet)) {
+            if (isset($std->gIBSMonoAdRem_vIBSMonoRet)) {
                 $ret = $this->dom->createElement("gMonoRet");
                 $this->dom->addChild(
                     $ret,
@@ -739,7 +739,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gIBSMonoAdRem->appendChild($ret);
             }
-            if (!empty($std->gIBSMonoAdRem_qBCBioComb)) {
+            if (isset($std->gIBSMonoAdRem_qBCBioComb)) {
                 $bio = $this->dom->createElement("gpBioDiferenca");
                 $this->dom->addChild(
                     $bio,
@@ -754,7 +754,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gIBSMonoAdRem_vIBSDiferenca ?? null),
                     true,
                     "$identificador Valor do IBS correspondente a diferença em relação ao pBioObrigatorio "
-                    . "(vIBSDiferenca)"
+                        . "(vIBSDiferenca)"
                 );
                 $gIBSMonoAdRem->appendChild($bio);
             }
@@ -766,7 +766,7 @@ trait TraitTagDetIBSCBS
             || !empty($std->gIBSMonoAdValorem_qBCBioComb);
         if ($hasIbsAdValorem) {
             $gIBSMonoAdValorem = $this->dom->createElement("gIBSMonoAdValorem");
-            if (!empty($std->gIBSMonoAdValorem_vBCMono)) {
+            if (isset($std->gIBSMonoAdValorem_vBCMono)) {
                 $padrao = $this->dom->createElement("gMonoPadrao");
                 $this->dom->addChild(
                     $padrao,
@@ -812,7 +812,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gIBSMonoAdValorem->appendChild($padrao);
             }
-            if (!empty($std->gIBSMonoAdValorem_vBCMonoReten)) {
+            if (isset($std->gIBSMonoAdValorem_vBCMonoReten)) {
                 $reten = $this->dom->createElement("gMonoReten");
                 $this->dom->addChild(
                     $reten,
@@ -837,7 +837,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gIBSMonoAdValorem->appendChild($reten);
             }
-            if (!empty($std->gIBSMonoAdValorem_vIBSMonoRet)) {
+            if (isset($std->gIBSMonoAdValorem_vIBSMonoRet)) {
                 $ret = $this->dom->createElement("gMonoRet");
                 $this->dom->addChild(
                     $ret,
@@ -848,7 +848,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gIBSMonoAdValorem->appendChild($ret);
             }
-            if (!empty($std->gIBSMonoAdValorem_qBCBioComb)) {
+            if (isset($std->gIBSMonoAdValorem_qBCBioComb)) {
                 $bio = $this->dom->createElement("gpBioDiferenca");
                 $this->dom->addChild(
                     $bio,
@@ -863,7 +863,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gIBSMonoAdValorem_vIBSDiferenca ?? null),
                     true,
                     "$identificador Valor do IBS correspondente a diferença em relação ao pBioObrigatorio "
-                    . "(vIBSDiferenca)"
+                        . "(vIBSDiferenca)"
                 );
                 $gIBSMonoAdValorem->appendChild($bio);
             }
@@ -875,7 +875,7 @@ trait TraitTagDetIBSCBS
             || !empty($std->gCBSMonoAdRem_qBCBioComb);
         if ($hasCbsAdRem) {
             $gCBSMonoAdRem = $this->dom->createElement("gCBSMonoAdRem");
-            if (!empty($std->gCBSMonoAdRem_qBCMono)) {
+            if (isset($std->gCBSMonoAdRem_qBCMono)) {
                 $padrao = $this->dom->createElement("gMonoPadrao");
                 $this->dom->addChild(
                     $padrao,
@@ -900,7 +900,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gCBSMonoAdRem->appendChild($padrao);
             }
-            if (!empty($std->gCBSMonoAdRem_qBCMonoReten)) {
+            if (isset($std->gCBSMonoAdRem_qBCMonoReten)) {
                 $reten = $this->dom->createElement("gMonoReten");
                 $this->dom->addChild(
                     $reten,
@@ -925,7 +925,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gCBSMonoAdRem->appendChild($reten);
             }
-            if (!empty($std->gCBSMonoAdRem_vCBSMonoRet)) {
+            if (isset($std->gCBSMonoAdRem_vCBSMonoRet)) {
                 $ret = $this->dom->createElement("gMonoRet");
                 $this->dom->addChild(
                     $ret,
@@ -936,7 +936,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gCBSMonoAdRem->appendChild($ret);
             }
-            if (!empty($std->gCBSMonoAdRem_qBCBioComb)) {
+            if (isset($std->gCBSMonoAdRem_qBCBioComb)) {
                 $bio = $this->dom->createElement("gpBioDiferenca");
                 $this->dom->addChild(
                     $bio,
@@ -951,7 +951,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gCBSMonoAdRem_vCBSDiferenca ?? null),
                     true,
                     "$identificador Valor da CBS correspondente a diferença em relação ao pBioObrigatorio "
-                    . "(vCBSDiferenca)"
+                        . "(vCBSDiferenca)"
                 );
                 $gCBSMonoAdRem->appendChild($bio);
             }
@@ -963,7 +963,7 @@ trait TraitTagDetIBSCBS
             || !empty($std->gCBSMonoAdValorem_qBCBioComb);
         if ($hasCbsAdValorem) {
             $gCBSMonoAdValorem = $this->dom->createElement("gCBSMonoAdValorem");
-            if (!empty($std->gCBSMonoAdValorem_vBCMono)) {
+            if (isset($std->gCBSMonoAdValorem_vBCMono)) {
                 $padrao = $this->dom->createElement("gMonoPadrao");
                 $this->dom->addChild(
                     $padrao,
@@ -988,7 +988,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gCBSMonoAdValorem->appendChild($padrao);
             }
-            if (!empty($std->gCBSMonoAdValorem_vBCMonoReten)) {
+            if (isset($std->gCBSMonoAdValorem_vBCMonoReten)) {
                 $reten = $this->dom->createElement("gMonoReten");
                 $this->dom->addChild(
                     $reten,
@@ -1013,7 +1013,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gCBSMonoAdValorem->appendChild($reten);
             }
-            if (!empty($std->gCBSMonoAdValorem_vCBSMonoRet)) {
+            if (isset($std->gCBSMonoAdValorem_vCBSMonoRet)) {
                 $ret = $this->dom->createElement("gMonoRet");
                 $this->dom->addChild(
                     $ret,
@@ -1024,7 +1024,7 @@ trait TraitTagDetIBSCBS
                 );
                 $gCBSMonoAdValorem->appendChild($ret);
             }
-            if (!empty($std->gCBSMonoAdValorem_qBCBioComb)) {
+            if (isset($std->gCBSMonoAdValorem_qBCBioComb)) {
                 $bio = $this->dom->createElement("gpBioDiferenca");
                 $this->dom->addChild(
                     $bio,
@@ -1039,7 +1039,7 @@ trait TraitTagDetIBSCBS
                     $this->conditionalNumberFormatting($std->gCBSMonoAdValorem_vCBSDiferenca ?? null),
                     true,
                     "$identificador Valor da CBS correspondente a diferença em relação ao pBioObrigatorio "
-                    . "(vCBSDiferenca)"
+                        . "(vCBSDiferenca)"
                 );
                 $gCBSMonoAdValorem->appendChild($bio);
             }
@@ -1140,7 +1140,7 @@ trait TraitTagDetIBSCBS
             $std->tpCredPresIBSZFM,
             true,
             "$identificador Tipo de classificação de acordo com o art. 450, paragrafo 1, da LC 214/25 para o "
-            . "cálculo do crédito presumido na ZFM (tpCredPresIBSZFM)"
+                . "cálculo do crédito presumido na ZFM (tpCredPresIBSZFM)"
         );
         $this->dom->addChild(
             $cred,
@@ -1148,7 +1148,7 @@ trait TraitTagDetIBSCBS
             $this->conditionalNumberFormatting($std->vCredPresIBSZFM),
             true,
             "$identificador Valor do crédito presumido calculado sobre o saldo devedor "
-            . "apurado (vCredPresIBSZFM)"
+                . "apurado (vCredPresIBSZFM)"
         );
         $this->aGCredPresIBSZFM[$std->item] = $cred;
         return $cred;
