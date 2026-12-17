@@ -280,6 +280,14 @@ class TraitsCoverageTest extends TestCase
         $makeSchema10 = new Make('PL_010_V1.30');
         $prod10 = $makeSchema10->tagprod($std);
         $this->assertSame('1', $prod10->getElementsByTagName('indBemMovelUsado')->item(0)->nodeValue);
+
+        $std->indBemMovelUsado = 2;
+        $prod10Value2 = $makeSchema10->tagprod($std);
+        $this->assertSame('2', $prod10Value2->getElementsByTagName('indBemMovelUsado')->item(0)->nodeValue);
+
+        $std->indBemMovelUsado = 3;
+        $prod10Value3 = $makeSchema10->tagprod($std);
+        $this->assertSame('3', $prod10Value3->getElementsByTagName('indBemMovelUsado')->item(0)->nodeValue);
     }
 
     public function test_tagISSQN_optional_fields_null(): void
